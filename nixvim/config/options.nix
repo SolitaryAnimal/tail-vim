@@ -41,5 +41,15 @@
 
     timeoutlen = 300; # 建议补上，which-key 弹出更快
     updatetime = 200;
+
+    # 控制各种填充字符的显示
+    fillchars = {
+      eob = " "; # 隐藏所有 buffer 末尾的 ~ (为了美观)
+      # foldopen = ""; # 已展开的折叠标记
+      # foldclose = ""; # 已收起的折叠标记
+      fold = " "; # 折叠行后面的填充
+      foldsep = " "; # 折叠列里层级之间的分隔符
+      diff = "╱"; # diff 模式下被删除行的填充
+    };
   };
 }
