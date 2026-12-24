@@ -21,6 +21,47 @@
           config.use_float = false;
         };
       };
+      use_popups_for_input = false; # 改用 vim.ui.input → snacks.input 生效
+
+      default_component_configs = {
+        # 缩进线与展开箭头
+        indent = {
+          with_expanders = true; # 目录前的展开箭头
+          expander_collapsed = "";
+          expander_expanded = "";
+          expander_highlight = "NeoTreeExpander";
+        };
+
+        # git 状态符号
+        git_status = {
+          symbols = {
+            unstaged = "󰄱";
+            staged = "󰱒";
+          };
+        };
+      };
+
+      # 所有 nui 弹窗的边框样式（filter、新建文件确认等）
+      popup_border_style = "rounded"; # "single" | "double" | "rounded" | "solid" | "shadow" | "NC"
+
+      # filter 弹窗的专属样式
+      popup = {
+        size = {
+          height = "50%";
+          width = "50%";
+        };
+        position = "50%"; # 屏幕居中；也可 "30%" 偏上
+        border = {
+          style = "rounded";
+          text = {
+            top = " Filter "; # 边框上的标题
+            top_align = "center";
+          };
+        };
+        win_options = {
+          winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder";
+        };
+      };
     };
   };
 
