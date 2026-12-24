@@ -26,6 +26,10 @@
             __unkeyed-1 = "<leader>b";
             group = "buffer";
           }
+          {
+            __unkeyed-1 = "<leader>w";
+            group = "windows";
+          }
         ];
       };
     };
