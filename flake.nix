@@ -14,15 +14,46 @@
       ...
     }@inputs:
     let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
-      vim-config = (import ./nixvim) { inherit nixvim system; };
+
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      forAllSystems = f: nixpkgs.lib.genAttrs systems f;
     in
     {
-      devShells.${system}.default = pkgs.mkShell {
-        buildInputs = [
-          vim-config.config.build.package
-        ];
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell {
+            buildInputs = [
+              self.packages.${system}.tail-vim
+            ];
+          };
+        }
+      );
+
+      packages = forAllSystems (
+        system:
+        let
+          vim-config = self.lib.mkTailVim { inherit system; };
+        in
+        rec {
+          default = tail-vim;
+          tail-vim = vim-config.config.build.package;
+        }
+      );
+
+      nixvimModules = rec {
+        default = tail-vim;
+        tail-vim = import ./nixvim;
+      };
+
+      lib = {
+        mkTailVim = (import ./default.nix) { inherit nixvim; };
       };
     };
 }
