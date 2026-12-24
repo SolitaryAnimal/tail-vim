@@ -1,15 +1,21 @@
 { nixvim, system, ... }:
+let
+  dirContents =
+    dirPath: extraFilterList:
+    let
+      dir = builtins.readDir dirPath;
+      filteredDir = removeAttrs dir (extraFilterList ++ [ "default.nix" ]);
+      filesList = builtins.attrNames filteredDir;
+      allFiles = map (filename: /${dirPath}/${filename}) filesList;
+    in
+    allFiles;
+in
 nixvim.lib.evalNixvim {
   inherit system;
 
-  modules = [
-    ./config/options.nix
-    ./config/keymaps.nix
-    ./plugins/ui.nix
-    ./plugins/editor.nix
-    ./plugins/snacks.nix
-    ./plugins/treesitter.nix
-    ./plugins/completion.nix
-    ./plugins/picker.nix
-  ];
+  extraSpecialArgs = {
+    inherit dirContents;
+  };
+
+  modules = dirContents ./. [ ];
 }

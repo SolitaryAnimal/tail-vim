@@ -1,0 +1,3 @@
+{ dirContents, ... }: {
+  imports = dirContents ./. [ ];
+}
