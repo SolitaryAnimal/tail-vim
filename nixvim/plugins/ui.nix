@@ -8,8 +8,8 @@
       styles = {
         comments.italic = true;
         keywords.italic = true;
-        sidebars = "dark";
-        floats = "dark";
+        sidebars = "transparent";
+        floats = "transparent";
       };
     };
   };
