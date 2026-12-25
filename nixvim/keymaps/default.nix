@@ -21,10 +21,13 @@
       options.desc = "Next Buffer";
     }
     {
-      mode = "n";
-      key = "<C-l>";
-      action = "<cmd>noh<cr><C-l>";
-      options.desc = "Redraw / Clear hlsearch";
+      mode = [
+        "n"
+        "i"
+      ];
+      key = "<Esc>";
+      action = "<cmd>noh<cr><Esc>";
+      options.desc = "Escape and Clear hlsearch";
     }
   ];
 }
