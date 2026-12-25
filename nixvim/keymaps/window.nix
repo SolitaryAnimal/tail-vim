@@ -1,5 +1,12 @@
 {
-  config.keymaps = [
+  plugins.which-key.settings.spec = [
+    {
+      __unkeyed-1 = "<leader>w";
+      group = "windows";
+    }
+  ];
+
+  keymaps = [
     # 窗口间移动（LazyVim 核心简化：省去 <C-w> 前缀）
     {
       mode = "n";

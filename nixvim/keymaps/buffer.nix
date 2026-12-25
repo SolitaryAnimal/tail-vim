@@ -1,4 +1,10 @@
 {
+  plugins.which-key.settings.spec = [
+    {
+      __unkeyed-1 = "<leader>b";
+      group = "buffer";
+    }
+  ];
   keymaps = [
     # buffer 切换（LazyVim 用 <S-h>/<S-l> 和 [b/]b）
     {
