@@ -20,5 +20,11 @@
       action = "<cmd>bnext<cr>";
       options.desc = "Next Buffer";
     }
+    {
+      mode = "n";
+      key = "<C-l>";
+      action = "<cmd>noh<cr><C-l>";
+      options.desc = "Redraw / Clear hlsearch";
+    }
   ];
 }
